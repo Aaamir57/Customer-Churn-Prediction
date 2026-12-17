@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        input, select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Customer Churn Prediction</h2>
+
+<form id="churnForm">
+    <!-- Gender + SeniorCitizen -->
+    <div class="form-row">
+        <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender">
+                <option value="" selected disabled>Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="SeniorCitizen">Senior Citizen (0=No,1=Yes):</label>
+            <input type="number" id="SeniorCitizen" name="SeniorCitizen" min="0" max="1" placeholder="">
+        </div>
+    </div>
+
+    <!-- Partner + Dependents -->
+    <div class="form-row">
+        <div class="form-group">
+            <label for="Partner">Partner:</label>
+            <select id="Partner" name="Partner">
+                <option value="" selected disabled>Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="Dependents">Dependents:</label>
+            <select id="Dependents" name="Dependents">
+                <option value="" selected disabled>Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Tenure + PhoneService -->
+    <div class="form-row">
+        <div class="form-group">
+            <label for="tenure">Tenure (months):</label>
+            <input type="number" id="tenure" name="tenure" placeholder="">
+        </div>
+        <div class="form-group">
+            <label for="PhoneService">Phone Service:</label>
+            <select id="PhoneService" name="PhoneService">
+                <option value="" selected disabled>Select</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- MultipleLines + InternetService -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="MultipleLines">Multiple Lines:</label>
+    <select id="MultipleLines" name="MultipleLines">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No phone service">No phone service</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="InternetService">Internet Service:</label>
+    <select id="InternetService" name="InternetService">
+      <option value="" selected disabled>Select</option>
+      <option value="DSL">DSL</option>
+      <option value="Fiber optic">Fiber optic</option>
+      <option value="No">No</option>
+    </select>
+  </div>
+</div>
+
+<!-- OnlineSecurity + OnlineBackup -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="OnlineSecurity">Online Security:</label>
+    <select id="OnlineSecurity" name="OnlineSecurity">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="OnlineBackup">Online Backup:</label>
+    <select id="OnlineBackup" name="OnlineBackup">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+</div>
+
+<!-- DeviceProtection + TechSupport -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="DeviceProtection">Device Protection:</label>
+    <select id="DeviceProtection" name="DeviceProtection">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="TechSupport">Tech Support:</label>
+    <select id="TechSupport" name="TechSupport">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+</div>
+
+<!-- StreamingTV + StreamingMovies -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="StreamingTV">Streaming TV:</label>
+    <select id="StreamingTV" name="StreamingTV">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="StreamingMovies">Streaming Movies:</label>
+    <select id="StreamingMovies" name="StreamingMovies">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+      <option value="No internet service">No internet service</option>
+    </select>
+  </div>
+</div>
+
+<!-- Contract + PaperlessBilling -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="Contract">Contract:</label>
+    <select id="Contract" name="Contract">
+      <option value="" selected disabled>Select</option>
+      <option value="Month-to-month">Month-to-month</option>
+      <option value="One year">One year</option>
+      <option value="Two year">Two year</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="PaperlessBilling">Paperless Billing:</label>
+    <select id="PaperlessBilling" name="PaperlessBilling">
+      <option value="" selected disabled>Select</option>
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+  </div>
+</div>
+
+<!-- PaymentMethod (alone row) -->
+<div class="form-row">
+  <div class="form-group">
+    <label for="PaymentMethod">Payment Method:</label>
+    <select id="PaymentMethod" name="PaymentMethod">
+      <option value="" selected disabled>Select</option>
+      <option value="Electronic check">Electronic check</option>
+      <option value="Mailed check">Mailed check</option>
+      <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+      <option value="Credit card (automatic)">Credit card (automatic)</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <!-- empty placeholder to keep 2-column layout -->
+  </div>
+</div>
+
+
+    <!-- MonthlyCharges + TotalCharges -->
+    <div class="form-row">
+        <div class="form-group">
+            <label for="MonthlyCharges">Monthly Charges:</label>
+            <input type="number" id="MonthlyCharges" name="MonthlyCharges" step="0.01" placeholder="">
+        </div>
+        <div class="form-group">
+            <label for="TotalCharges">Total Charges:</label>
+            <input type="number" id="TotalCharges" name="TotalCharges" step="0.01" placeholder="">
+        </div>
+    </div>
+
+    <!-- Add more fields similarly as needed -->
+    
+    <button type="submit">Predict Churn</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+const form = document.getElementById('churnForm');
+const resultDiv = document.getElementById('result');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Collect form data
+    const formData = {};
+    for (let el of form.elements) {
+        if(el.name){
+            if(el.type==="number"){
+                formData[el.name] = parseFloat(el.value);
+            } else {
+                formData[el.name] = el.value;
+            }
+        }
+    }
+
+    try {
+        const response = await fetch('http://127.0.0.1:5000/predict', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if(data.error){
+            resultDiv.innerHTML = `<span style="color:red">${data.error}</span>`;
+        } else {
+            const res = data[0]; // single customer
+            resultDiv.innerHTML = `
+                <strong>Prediction:</strong> ${res.prediction}<br>
+                <strong>Churn Probability:</strong> ${res.churn_probability_percent}%<br>
+                <strong>Risk:</strong> ${res.risk}
+            `;
+        }
+    } catch(err){
+        resultDiv.innerHTML = `<span style="color:red">Error: ${err}</span>`;
+    }
+});
+</script>
+
+</body>
+</html>
